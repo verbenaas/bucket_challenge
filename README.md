@@ -13,12 +13,12 @@
 =====================================================================
 -->
 
-# [Project Name]
+Bucket Challenge 
 
 <!-- One or two sentences: what is it, who is it for, why is it fun/useful?
      Then a hero image or GIF of the finished project. -->
 
-[Project Name] is a [party game / interactive installation / tool / …] for [number] players that [what it does in one sentence]. It was built as part of the *Physical Computing* module at OST.
+Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen. It was built as part of the *Physical Computing* module at OST.
 
 ![Finished project](docs/assets/images/hero.jpg)
 
@@ -55,20 +55,21 @@
      - Who is the target audience and in which context is it used?
      - What makes it "physical"? Why is it better as an object than an app? -->
 
-**Brief:** [The one-sentence brief you worked from, e.g. "Invent a game or redesign an existing one by developing an interaction that goes beyond the screen."]
+**Brief:** Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen.
 
-**Idea:** [Describe the core idea in a short paragraph.]
+**Idea:** Seniorinnen und Senioren haben die Möglichkeit die Bucket Challenge entweder im Einzelmodus oder im Zwei Spielermodus zu spielen. Ziel ist es alle Levels (9) zu erreichen, dann ist das Spiel beendet.
 
-**Inspiration:** [What inspired you – a board game, a toy, an everyday annoyance, …]
+**Inspiration:** Inspiriert von Beer Pong
 
-**Target audience & context:** [Who uses it, where, and for how long?]
+**Target audience & context:** Für Seniorinnen und Senioren gedacht, können aber auch andere Altersgruppen teilnehmen
 
-**Motivation:** [Why did you want to build this? What did you want to explore?]
+**Motivation:** Damit ältere Menschen immer noch in Bewegung bleiben und falls gewollt mit anderen zusammen zu Spielen wie in alten Zeiten. 
 
-**Goal of the user/player:** [What is the user trying to achieve? How do you win/finish?]
+**Goal of the user/player:** Der Spieler versucht den Ball in den Eimer (Bucket) zu schiessen, wenn er dies schafft kommt er ein Level weiter. Je höher das Level desto schwieriger ist es denn Ball in denn Eimer zu bekommen. Ziel ist es alle Levels (9 Levels) zu erreichen.
 
 <!-- Optional: early sketches or a concept drawing help a lot. -->
 ![Concept sketch](docs/assets/images/concept-sketch.jpg)
+<img width="1600" height="1062" alt="Storyboard" src="https://github.com/user-attachments/assets/57ff1f94-e2cc-4a59-ab61-5a5ddc29cd24" />
 
 ---
 
@@ -77,12 +78,22 @@
 <!-- Step-by-step from the user's perspective, from switching it on to the end.
      Write it so that someone who has never seen the project can use it. -->
 
-1. **Start:** [e.g. Plug in the USB power bank. The display shows "Press START".]
-2. **Countdown:** [e.g. Press the green button – a 3-2-1 countdown plays on the buzzer.]
-3. **Play:** [Describe the main loop / what the player does.]
-4. **Feedback:** [How does the device show progress, warnings, score? (LEDs, sounds, display)]
-5. **End:** [How does a round end? How is the result shown?]
-6. **Reset:** [How do you start a new round?]
+1. **Start:** Auf dem Display steht "wähle einen Modus" und die LEDs leuchten weiss.
+2. **Countdown:** Man kann mit den ModulinoButtons auswählen ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset Button, den man jeweils zweimal drücken muss um den Reset zu bestätigen.
+3. **Play:** Falls Spieler Einzelmodus gewählt hat:
+4. LEDs leuchten Rot
+5. Spieler versucht Ball in den Eimer zu treffen, falls getroffen erscheint die neue Punktzahl auf dem Display und es gibt einen kurzen Buzzerton. es gibt jeweils 3 verschiedene Level Stufen.
+6. Level 1-3 bewegt sich der Eimer nicht
+7. Level 4-6 bewegt sich der Eimer linear von links nach rechts
+8. Level 7-9 bewegt er sich "random", er kann mal nach links dann plötzlich stoppen und danach sich weiter nach rechts bewegen
+9. Falls Spieler Zwei Spielermodus gewählt hat:
+10. gleiches Konzept mit den Levels und der Punktzahl auf Display/Buzzer
+11. Zum von Spieler 1 zu Spieler 2 zu wechseln gibt es die DualButtons
+12. Spieler 1 ist rot (wird mit LEDs angezeigt und steht auf Display), und Spieler 2 ist Blau
+13. nach jedem Wurf muss der DualButton gedrückt werden, da es nicht automatisch den Spieler wechselt
+14. **Feedback:** Feedback gibt es durch Buzzertöne, LEDs und dem Display
+15. **End:** Wenn alle Levels erreicht wurden gibt es wieder einen kurzen Buzzerton und auf dem Display steht "Spiel ende"
+16. **Reset:** Neue Runde wird mit dem Reset Button (Button C) gestartet
 
 ---
 
