@@ -4,12 +4,10 @@ Bucket Challenge
 
 Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen. It was built as part of the *Physical Computing* module at OST.
 
-![Finished project](docs/assets/images/hero.jpg)
+▶️ **[Watch the demo video](docs/assets/video/VID_20261205_194947_klein.mp4)**
 
-▶️ **[Watch the demo video](docs/assets/video/demo.mp4)**
-
-**Team:** [Name 1](https://github.com/username1), [Name 2](https://github.com/username2)  
-**Course:** Physical Computing, OST – [Semester, Year]
+**Team:** Ambra Di Mario ([verbenaas](https://github.com/verbenaas)), Audrey Kümmerle, Mia Kind (group 9)  
+**Course:** Physical Computing (Informatikseminar 1), OST – autumn semester 2026
 
 
 ---
@@ -42,7 +40,6 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 **Goal of the user/player:** Der Spieler versucht den Ball in den Eimer (Bucket) zu schiessen, wenn er dies schafft kommt er ein Level weiter. Je höher das Level desto schwieriger ist es denn Ball in denn Eimer zu bekommen. Ziel ist es alle Levels (9 Levels) zu erreichen.
 
-![Concept sketch](docs/assets/images/concept-sketch.jpg)
 <img width="1600" height="1062" alt="Storyboard" src="https://github.com/user-attachments/assets/57ff1f94-e2cc-4a59-ab61-5a5ddc29cd24" />
 
 ---
@@ -51,7 +48,7 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 
 1. **Start:** Auf dem Display steht "wähle einen Modus" und die LEDs leuchten weiss.
-2. **Countdown:** Man kann mit den ModulinoButtons auswählen ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset Button, den man jeweils zweimal drücken muss um den Reset zu bestätigen.
+2. **Mode selection:** Man kann mit den ModulinoButtons auswählen ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset Button, den man jeweils zweimal drücken muss um den Reset zu bestätigen.
 3. **Play:** Falls Spieler Einzelmodus gewählt hat:
 4. LEDs leuchten Rot
 5. Spieler versucht Ball in den Eimer zu treffen, falls getroffen erscheint die neue Punktzahl auf dem Display und es gibt einen kurzen Buzzerton. es gibt jeweils 3 verschiedene Level Stufen.
@@ -118,7 +115,7 @@ stateDiagram-v2
 
 ### Software
 
-- [MicroPython firmware for Arduino Nano ESP32 – version x.y](https://micropython.org/download/)
+- [MicroPython firmware for Arduino Nano ESP32](https://micropython.org/download/)
 - [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer) (to flash the firmware)
 - [Visual Studio Code](https://code.visualstudio.com/) with the [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino) extension (to upload code and install libraries)
 
@@ -170,15 +167,11 @@ Earlier versions and fit tests are kept for reference: linkage with ring and hoo
 
 ### 3. Assembly
 
-1. [Print all parts. Remove supports from the lid.]
-2. [Insert the arcade buttons into the lid and secure them with the nuts.]
-3. [Solder / connect the wires following the wiring diagram.]
-4. [Mount the board on the standoffs with M3 screws.]
-5. [Close the case.]
-
-| Step 2 | Step 3 | Step 5 |
-|--------|--------|--------|
-| ![](docs/assets/images/assembly-1.jpg) | ![](docs/assets/images/assembly-2.jpg) | ![](docs/assets/images/assembly-3.jpg) |
+1. Print all parts from the table above.
+2. Mount the servo in the servo holder and screw the lever onto the servo output (25 teeth, 7 mm hub).
+3. Place the slider on the 300 mm rail.
+4. Connect the lever and the slider with the 230 mm linkage.
+5. Mount the electronics (Arduino Nano ESP32, Modulinos, display) and connect the Modulinos via Qwiic.
 
 ### 4. Uploading the Code
 
@@ -192,19 +185,6 @@ Earlier versions and fit tests are kept for reference: linkage with ring and hoo
 
 > 💡 While developing, use **Mount Folder** to make `src/` available on the board without uploading, and **Run current file** to test a script.
 
-### 5. Companion Software (optional)
-
-
-[e.g. `cd app && npm install && npm run dev`, then connect the board via USB and click "Connect".]
-
-### 6. Configuration (optional)
-
-
-| Setting | File | Default | Description |
-|---------|------|---------|-------------|
-| `ROUND_TIME` | `src/config.py` | `60` | Length of a round in seconds |
-| `BUTTON_PIN` | `src/config.py` | `2` | GPIO of the start button |
-
 ---
 
 ## Code Overview
@@ -212,22 +192,25 @@ Earlier versions and fit tests are kept for reference: linkage with ring and hoo
 
 ```
 src/
-├── main.py            # Entry point: setup + main loop / state machine
+├── main.py            # Entry point (game logic, in progress)
 ├── config.py          # Pins and settings
+├── servo_test.py      # Servo test
+├── servo_test2.py     # Mechanics test: servo moves between two positions
 ├── secrets_example.py # WiFi credentials template (copy to secrets.py)
 └── lib/               # Third-party / helper libraries
 ```
 
-**Program flow:** [Describe in a few sentences: what happens on start-up, how the main loop works, how input is read (polling, interrupts, async), how states change.]
+**Program flow:** The game logic is still in development. At the moment `src/servo_test2.py` moves the servo in small steps back and forth between position 300 and 700 and releases it at the end. This was used to test the mechanics.
 
 ### How it works
 
 
-- **[Modulino Movement]:** [Core input. A peak in acceleration is detected as a step; the tilt direction decides where the player moves.]
-- **[LED Matrix]:** [Shows the maze state. Also used for debugging.]
-- **[ESP-NOW link]:** [The controller sends `(row_change, col_change)`; the receiver answers with `"wall"`, `"ok"` or `"goal"`.]
-
-**Interesting parts:** [Highlight 1–2 pieces of code you're proud of or that were tricky, e.g. debouncing, non-blocking timers, ESP-NOW communication. Link to the line: `src/main.py#L42`.]
+- **Modulino Buttons:** Select the mode (A = single player, B = two players) and reset the game (C, pressed twice).
+- **Modulino Distance:** Sits in the bucket and detects the ball, which counts as a hit.
+- **Modulino Pixels:** Shows the state with colours: white when waiting, red for player 1, blue for player 2.
+- **Modulino Buzzer:** Plays a short sound on a hit and at the end of the game.
+- **OLED display:** Shows the mode, the score and the level.
+- **Servo, lever, linkage and slider:** Move the bucket along the rail in levels 4 to 9.
 
 ---
 
@@ -237,9 +220,10 @@ src/
 - Servo library and course material: *Physical Computing*, OST
 - Inspiration: Beer Pong
 
-This project is licensed under the [MIT License](LICENSE). 
+This project is licensed under the [MIT License](LICENSE).
+
 ---
 
 ## Feedback and Questions
 
-Interested in this project or want to build your own? Open an [issue](../../issues) or get in touch: [Instagram / LinkedIn / email].
+Interested in this project or want to build your own? Open an [issue](../../issues).
