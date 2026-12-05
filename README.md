@@ -1,36 +1,16 @@
-<!--
-=====================================================================
-  PHYSICAL COMPUTING PROJECT – DOCUMENTATION TEMPLATE
-=====================================================================
-  How to use this template:
-  1. Replace every [placeholder in square brackets] with your own content.
-  2. Delete these instruction comments once you've filled a section.
-     They are invisible on GitHub but still clutter the file.
-  3. Keep the section order – reviewers look for things in the same place.
-  4. Test your docs: could a classmate rebuild your project using ONLY
-     this README and the files in this repo? If not, keep writing.
-  See SUBMISSION_CHECKLIST.md before you hand in.
-=====================================================================
--->
 
 Bucket Challenge 
 
-<!-- One or two sentences: what is it, who is it for, why is it fun/useful?
-     Then a hero image or GIF of the finished project. -->
 
 Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen. It was built as part of the *Physical Computing* module at OST.
 
 ![Finished project](docs/assets/images/hero.jpg)
 
 ▶️ **[Watch the demo video](docs/assets/video/demo.mp4)**
-<!-- Show the project IN USE by real people, 30–90 s. Drag & drop the video into the
-     README editor on github.com, or link YouTube/Vimeo.
-     ⚠️ Do NOT link a school OneDrive/SharePoint folder – outsiders can't open it. -->
 
 **Team:** [Name 1](https://github.com/username1), [Name 2](https://github.com/username2)  
 **Course:** Physical Computing, OST – [Semester, Year]
 
-<!-- Optional: offer a second language, e.g. [Deutsche Version](README_DE.md) -->
 
 ---
 
@@ -49,11 +29,6 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 ## Concept
 
-<!-- Explain the IDEA, not the technology.
-     - What problem, experience or feeling are you designing for?
-     - Where did the idea come from? (Inspiration, references, existing games)
-     - Who is the target audience and in which context is it used?
-     - What makes it "physical"? Why is it better as an object than an app? -->
 
 **Brief:** Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen.
 
@@ -67,7 +42,6 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 **Goal of the user/player:** Der Spieler versucht den Ball in den Eimer (Bucket) zu schiessen, wenn er dies schafft kommt er ein Level weiter. Je höher das Level desto schwieriger ist es denn Ball in denn Eimer zu bekommen. Ziel ist es alle Levels (9 Levels) zu erreichen.
 
-<!-- Optional: early sketches or a concept drawing help a lot. -->
 ![Concept sketch](docs/assets/images/concept-sketch.jpg)
 <img width="1600" height="1062" alt="Storyboard" src="https://github.com/user-attachments/assets/57ff1f94-e2cc-4a59-ab61-5a5ddc29cd24" />
 
@@ -75,8 +49,6 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 ## How to Play / How to Use
 
-<!-- Step-by-step from the user's perspective, from switching it on to the end.
-     Write it so that someone who has never seen the project can use it. -->
 
 1. **Start:** Auf dem Display steht "wähle einen Modus" und die LEDs leuchten weiss.
 2. **Countdown:** Man kann mit den ModulinoButtons auswählen ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset Button, den man jeweils zweimal drücken muss um den Reset zu bestätigen.
@@ -99,41 +71,29 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 ## Key Interactions
 
-<!-- This is the heart of a physical computing project: the mapping between
-     what the HUMAN does (input) and what the OBJECT does (output).
-     List every interaction. Add a short GIF/photo for the most important ones. -->
 
 | # | User action (input) | Sensor / component | System response (output) |
 |---|---------------------|--------------------|--------------------------|
-| 1 | [Presses the big red button] | [Arcade button on GPIO 5] | [LED ring turns red, buzzer beeps] |
-| 2 | [Tilts the device] | [Modulino Movement (IMU)] | [Ball on the LED matrix rolls in that direction] |
-| 3 | [Holds hand over the box] | [Distance sensor] | [Melody gets faster the closer the hand is] |
-| 4 | [ … ] | [ … ] | [ … ] |
+| 1 | Switches the game on | Arduino Nano ESP32 | Display shows "wähle einen Modus", LEDs light up white |
+| 2 | Presses Button A (single player) or Button B (two players) | Modulino Buttons | Mode is selected, LEDs turn red (player 1) |
+| 3 | Throws the ball into the bucket | Modulino Distance in the bucket | New score on the display, short buzzer sound |
+| 4 | Reaches level 4 / level 7 | Game logic + servo | Bucket starts moving left-right (level 4-6) or randomly (level 7-9) |
+| 5 | Presses the dual button after a throw (two-player mode) | Dual button | Next player is active: player 1 red, player 2 blue |
+| 6 | Reaches all 9 levels | Game logic | Short buzzer sound, display shows "Spiel ende" |
+| 7 | Presses Button C twice | Modulino Buttons | Game is reset and a new round can be started |
 
-<!-- Show the most important interactions as short GIFs (2–5 s each), one per gesture. -->
 
-| Push it | Twist it | Shake it |
-|---------|----------|----------|
-| ![push](docs/assets/images/interaction-push.gif) | ![twist](docs/assets/images/interaction-twist.gif) | ![shake](docs/assets/images/interaction-shake.gif) |
-
-<!-- Optional but recommended: a state diagram of your program.
-     GitHub renders Mermaid diagrams directly – edit the one below. -->
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle
-    Idle --> Countdown: Start button pressed
-    Countdown --> Playing: 3-2-1 finished
-    Playing --> Playing: Correct input / +1 point
-    Playing --> GameOver: Timer runs out
-    GameOver --> Idle: Reset button pressed
+    [*] --> ModeSelect
+    ModeSelect --> Playing: Button A (1 player) / Button B (2 players)
+    Playing --> Playing: Hit / +1 point, level up
+    Playing --> GameOver: All 9 levels reached
+    GameOver --> ModeSelect: Button C pressed twice
+    Playing --> ModeSelect: Button C pressed twice (reset)
 ```
 
-**Design decisions:** [Why did you choose these inputs/outputs? What did you try that didn't work for users? What feedback (sound, light, haptics) makes the interaction feel clear?]
-
-<!-- Project-specific content: if your project has content beyond the hardware
-     (word lists, quiz questions, songs/melodies, levels, card decks…), add a
-     section here explaining where it lives and how to change or extend it. -->
 
 ---
 
@@ -141,18 +101,20 @@ stateDiagram-v2
 
 ### Hardware
 
-<!-- Full bill of materials. Be specific (exact model, not just "a sensor"),
-     add a link where to buy it. A copy is in hardware/BOM.csv. -->
 
 | Qty | Component | Notes / Link |
 |-----|-----------|--------------|
-| 1 | [Arduino Nano ESP32] | [link] |
-| 1 | [Arduino Modulino Buzzer] | Qwiic / I²C |
-| 2 | [Illuminated arcade button, 30 mm] | [link] |
-| 1 | [Grove LCD 16×2 (I²C)] | [link] |
-| 1 | [USB-C power bank, ≥ 1 A] | |
-| – | Jumper wires, Qwiic cables, screws (M3 × 10) | |
-| – | 3D-printed enclosure | see [3D-Printed Parts](#3d-printed-parts) |
+| 1 | Arduino Nano ESP32 | [Arduino Store](https://store.arduino.cc/products/nano-esp32) |
+| 1 | Modulino Buttons | Game mode and reset (A, B, C), Qwiic / I²C |
+| 1 | Modulino Distance | Detects the ball in the bucket, Qwiic / I²C |
+| 1 | Modulino Pixels | Status LEDs (white / red / blue), Qwiic / I²C |
+| 1 | Modulino Buzzer | Sound feedback, Qwiic / I²C |
+| 1 | OLED display (SH1106) | Shows mode, score and level |
+| 1 | Dual button | Player change in two-player mode |
+| 1 | Servo motor DSpower DS-S007M | Moves the bucket slider via lever and linkage; 25-tooth output |
+| 1 | USB-C power bank, ≥ 1 A | |
+| – | Jumper wires, Qwiic cables, screws | |
+| – | 3D-printed parts | see [3D-Printed Parts](#2-3d-printed-parts) |
 
 ### Software
 
@@ -162,58 +124,49 @@ stateDiagram-v2
 
 ### Libraries
 
-<!-- Every library your code imports that isn't built in. Say where to get it
-     and which version you used. If you copied it into src/lib, say so. -->
 
 | Library | Purpose | Source |
 |---------|---------|--------|
-| `modulino` | Buzzer / Modulino sensors | [arduino/arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) |
-| `[lcd_i2c.py]` | LCD driver | included in `src/lib/` |
-| `network`, `machine`, `time` | WiFi, pins, timing | built into MicroPython |
+| `modulino` | Buttons, Distance, Pixels, Buzzer | [arduino/arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) |
+| `servo` | Servo control (`goto`, `free`) | provided in the course *Physical Computing*, OST |
+| display driver (SH1106) | OLED display | tbd |
+| `machine`, `time` | Pins, PWM, timing | built into MicroPython |
 
 ---
 
 ## How to Build
 
-<!-- Imagine a classmate with your parts on the table. Guide them through
-     building it, in order, with photos. Number the steps. -->
 
 ### 1. Wiring
 
-<!-- A wiring diagram is REQUIRED. Fritzing, Cirkit Designer, Wokwi, or a clean
-     hand drawing are all fine. Put the source file in hardware/wiring/.
-     Also add a pin table – it's the quickest reference. -->
 
 ![Wiring diagram](hardware/wiring/wiring-diagram.png)
 
 | Component | Component pin | Board pin |
 |-----------|---------------|-----------|
-| Green button | Signal | D2 |
-| Green button LED | + | D3 (via 220 Ω) |
-| LCD | SDA / SCL | A4 / A5 (I²C) |
-| Modulino Buzzer | Qwiic | Qwiic connector |
-| [ … ] | | |
+| Servo | Signal (PWM, 50 Hz) | D8 |
+| Modulino Buttons / Distance / Pixels / Buzzer | Qwiic | Qwiic connector (I²C) |
+| OLED display | tbd | tbd |
+| Dual button | tbd | tbd |
 
-> ⚠️ [Any pitfalls: e.g. "The button uses the internal pull-up, so it reads 0 when pressed."]
+> ⚠️ Pin assignments marked "tbd" still have to be completed from the final wiring.
 
 ### 2. 3D-Printed Parts
 
-<!-- If you 3D printed or laser cut ANYTHING, upload:
-     - the printable files (.stl / .3mf) in 3d-models/stl/
-     - the editable source (.f3d, .step, .blend, Tinkercad link, …) in 3d-models/source/
-     and list the print settings so others get the same result.
-     If you did not print anything, describe your enclosure instead and delete the table. -->
 
 | Part | File | Qty | Material | Layer height | Infill | Supports | Print time |
 |------|------|-----|----------|--------------|--------|----------|------------|
-| Case bottom | [`case_bottom.stl`](3d-models/stl/case_bottom.stl) | 1 | PLA | 0.2 mm | 15 % | No | ~3 h |
-| Case lid | [`case_lid.stl`](3d-models/stl/case_lid.stl) | 1 | PLA | 0.2 mm | 15 % | Yes | ~2 h |
-| Button holder | [`button_holder.stl`](3d-models/stl/button_holder.stl) | 2 | PETG | 0.2 mm | 20 % | No | ~20 min |
+| Servo lever, 200 mm (7 mm hub) | [`Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl`](3d-models/stl/Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl) | 1 | tbd | tbd | tbd | tbd | tbd |
+| Linkage 230 mm, snap-fit (V31) | `Verbindung_230mm_Snapfit_V31.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
+| Securing clip under the pin head | [`Sicherungsclip_unter_Zapfenkopf.stl`](3d-models/stl/Sicherungsclip_unter_Zapfenkopf.stl) | 1 | tbd | tbd | tbd | tbd | tbd |
+| Rail 300 mm | `SCHIENE_30CM_EIN_STUECK_31_8MM.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
+| Slider 120 × 100 mm | `Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
+| Servo holder (smaller version) | file to be added | 1 | tbd | tbd | tbd | tbd | tbd |
 
-**Source files:** [`3d-models/source/`](3d-models/source/) – [Fusion 360 / Tinkercad link / OnShape link]  
-**Printer used:** [e.g. Prusa MK4, Bambu Lab P1S]
+Earlier versions and fit tests are kept for reference: linkage with ring and hook ([`Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl`](3d-models/stl/Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl)), servo lever with 6 mm hub, and the fit tests (`Passprobe_*.stl`, `ZUERST_Passprobe_*.stl`).
 
-![Render of the enclosure](docs/assets/images/enclosure-render.png)
+**Source files:** [`3d-models/source/`](3d-models/source/) – tbd  
+**Printer used:** tbd
 
 ### 3. Assembly
 
@@ -223,16 +176,12 @@ stateDiagram-v2
 4. [Mount the board on the standoffs with M3 screws.]
 5. [Close the case.]
 
-<!-- Photos of intermediate steps are worth a lot here. -->
 | Step 2 | Step 3 | Step 5 |
 |--------|--------|--------|
 | ![](docs/assets/images/assembly-1.jpg) | ![](docs/assets/images/assembly-2.jpg) | ![](docs/assets/images/assembly-3.jpg) |
 
 ### 4. Uploading the Code
 
-<!-- Several boards (e.g. a controller + a receiver talking over ESP-NOW)?
-     Put each one's code in its own folder (src/controller/, src/receiver/),
-     write the upload steps per board, and say how to find/set MAC addresses. -->
 
 1. Flash MicroPython onto the board using the **Arduino MicroPython Installer** ([install guide](https://docs.arduino.cc/micropython/first-steps/install-guide/)).
 2. Open this repository in **VS Code** and connect the board via USB.
@@ -245,17 +194,11 @@ stateDiagram-v2
 
 ### 5. Companion Software (optional)
 
-<!-- Does your project talk to a computer, web app, Processing sketch or phone?
-     Explain how to install and run it (commands, dependencies, versions), how it
-     connects to the board (Serial, WiFi, BLE, …), and put its code in /app.
-     Delete this section otherwise. -->
 
 [e.g. `cd app && npm install && npm run dev`, then connect the board via USB and click "Connect".]
 
 ### 6. Configuration (optional)
 
-<!-- Anything a builder might want to change: pins, timings, difficulty,
-     WiFi, language, number of players… Point to the exact constants in the code. -->
 
 | Setting | File | Default | Description |
 |---------|------|---------|-------------|
@@ -266,10 +209,6 @@ stateDiagram-v2
 
 ## Code Overview
 
-<!-- Help others understand (and modify) your code. Briefly describe each file
-     and the overall program flow.
-     Don't paste your whole program into the README – link to the files instead.
-     A short snippet (≤ 15 lines) to explain a tricky part is fine. -->
 
 ```
 src/
@@ -283,8 +222,6 @@ src/
 
 ### How it works
 
-<!-- Explain the role of each key component and how the parts talk to each other.
-     One short paragraph per component. -->
 
 - **[Modulino Movement]:** [Core input. A peak in acceleration is detected as a step; the tilt direction decides where the player moves.]
 - **[LED Matrix]:** [Shows the maze state. Also used for debugging.]
@@ -296,12 +233,11 @@ src/
 
 ## Credits & License
 
-- [Library / tutorial / 3D model you reused – with link and author]
-- [Sound effects from … ]
-- Thanks to [ … ]
+- [arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) – Modulino library by Arduino
+- Servo library and course material: *Physical Computing*, OST
+- Inspiration: Beer Pong
 
-This project is licensed under the [MIT License](LICENSE). <!-- or choose another: https://choosealicense.com -->
-
+This project is licensed under the [MIT License](LICENSE). 
 ---
 
 ## Feedback and Questions
