@@ -153,17 +153,23 @@ stateDiagram-v2
 
 | Part | File | Qty | Material | Layer height | Infill | Supports | Print time |
 |------|------|-----|----------|--------------|--------|----------|------------|
-| Servo lever, 200 mm (7 mm hub) | [`Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl`](3d-models/stl/Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl) | 1 | tbd | tbd | tbd | tbd | tbd |
-| Linkage 230 mm, snap-fit (V31) | `Verbindung_230mm_Snapfit_V31.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
-| Securing clip under the pin head | [`Sicherungsclip_unter_Zapfenkopf.stl`](3d-models/stl/Sicherungsclip_unter_Zapfenkopf.stl) | 1 | tbd | tbd | tbd | tbd | tbd |
-| Rail 300 mm | `SCHIENE_30CM_EIN_STUECK_31_8MM.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
-| Slider 120 × 100 mm | `Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl` | 1 | tbd | tbd | tbd | tbd | tbd |
-| Servo holder (smaller version) | file to be added | 1 | tbd | tbd | tbd | tbd | tbd |
+| Servo lever, 200 mm (7 mm hub) | [`Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl`](3d-models/stl/Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Linkage 230 mm, snap-fit (V31) | `Verbindung_230mm_Snapfit_V31.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Securing clip under the pin head | [`Sicherungsclip_unter_Zapfenkopf.stl`](3d-models/stl/Sicherungsclip_unter_Zapfenkopf.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Rail 300 mm | `SCHIENE_30CM_EIN_STUECK_31_8MM.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Slider 120 × 100 mm | `Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Servo holder (smaller version) | `Servohalter_25x10mm_Waende10mm_Kabelausgang.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
 
 Earlier versions and fit tests are kept for reference: linkage with ring and hook ([`Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl`](3d-models/stl/Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl)), servo lever with 6 mm hub, and the fit tests (`Passprobe_*.stl`, `ZUERST_Passprobe_*.stl`).
 
 **Source files:** [`3d-models/source/`](3d-models/source/) – tbd  
-**Printer used:** tbd
+**Printer used:** Elegoo Neptune 3 Plus, PLA filament  
+**Slicer profile:** Cura "Fast - 0.2 mm" (0.4 mm nozzle, 2 wall lines, 4 top and 4 bottom layers)  
+**Temperatures:** nozzle 205 °C (first layer 210 °C), bed 70 °C  
+**Speed:** print speed 60 mm/s, first layer 30 mm/s, travel 150 mm/s  
+**Retraction:** 1.0 mm at 25 mm/s  
+
+\*Supports were enabled in the profile (everywhere, 50°, zig zag); not every part needs them.
 
 ### 3. Assembly
 
