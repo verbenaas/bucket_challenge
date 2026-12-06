@@ -6,6 +6,6 @@ Qty,Component,Model / Part number,Supplier,Link,Unit price (CHF),Notes
 1,Buzzer,Arduino Modulino Buzzer,Arduino Store,,,Sound feedback; Qwiic / I2C
 1,OLED display,SH1106,,,,Mode / score / level
 1,Dual button,tbd,,,,Player change in two-player mode
-1,Servo motor,DSpower DS-S007M,DSpower,https://www.dspower.net,,Moves the bucket slider via lever and linkage; 25-tooth output; operating voltage 4.8-6 V
+1,Servo motor,DSPower S007M,DSpower,https://www.dspower.net,,Moves the bucket slider via lever and linkage; 25-tooth output; operating voltage 4.8-6 V; metal gears; torque 3.8 kg·cm at 4.8 V and 4.2 kg·cm at 6 V (seller data)
 1,Power bank,USB-C >= 1A,,,,
 ,Jumper wires / Qwiic cables / screws,,,,,

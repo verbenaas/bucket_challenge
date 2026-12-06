@@ -108,7 +108,7 @@ stateDiagram-v2
 | 1 | Modulino Buzzer | Sound feedback, Qwiic / I²C |
 | 1 | OLED display (SH1106) | Shows mode, score and level |
 | 1 | Dual button | Player change in two-player mode |
-| 1 | Servo motor DSpower DS-S007M | Moves the bucket slider via lever and linkage; 25-tooth output |
+| 1 | Servo motor DSPower S007M | Moves the bucket slider via lever and linkage; 25-tooth output, metal gears, 3.8 kg·cm at 4.8 V (4.2 kg·cm at 6 V) |
 | 1 | USB-C power bank, ≥ 1 A | |
 | – | Jumper wires, Qwiic cables, screws | |
 | – | 3D-printed parts | see [3D-Printed Parts](#2-3d-printed-parts) |
