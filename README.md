@@ -2,7 +2,7 @@
 Bucket Challenge 
 
 
-Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen. It was built as part of the *Physical Computing* module at OST.
+Bucket Challenge ist ein Spiel, welches ältere Menschen fördert, sich kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen. It was built as part of the *Physical Computing* module at OST.
 
 ▶️ **[Watch the demo video](docs/assets/video/VID_20261205_194947_klein.mp4)**
 
@@ -28,17 +28,19 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 ## Concept
 
 
-**Brief:** Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen.
+**Brief:** Bucket Challenge ist ein Spiel, welches ältere Menschen fördert, sich kognitiv und körperlich zu beteiligen, indem sie einen Ball in einen Bucket werfen, sodass sie möglichst viele Punkte erzielen.
 
-**Idea:** Seniorinnen und Senioren haben die Möglichkeit die Bucket Challenge entweder im Einzelmodus oder im Zwei Spielermodus zu spielen. Ziel ist es alle Levels (9) zu erreichen, dann ist das Spiel beendet.
+**Idea:** Seniorinnen und Senioren haben die Möglichkeit, die Bucket Challenge entweder im Einzelmodus oder im Zwei-Spielermodus zu spielen. Ziel ist es, alle Levels (9) zu erreichen, dann ist das Spiel beendet.
 
 **Inspiration:** Inspiriert von Beer Pong
 
-**Target audience & context:** Für Seniorinnen und Senioren gedacht, können aber auch andere Altersgruppen teilnehmen
+**Target audience & context:** Für Seniorinnen und Senioren gedacht, es können aber auch andere Altersgruppen teilnehmen
 
-**Motivation:** Damit ältere Menschen immer noch in Bewegung bleiben und falls gewollt mit anderen zusammen zu Spielen wie in alten Zeiten. 
+**Motivation:** Damit ältere Menschen immer noch in Bewegung bleiben und falls gewollt mit anderen zusammen zu spielen wie in alten Zeiten. 
 
-**Goal of the user/player:** Der Spieler versucht den Ball in den Eimer (Bucket) zu schiessen, wenn er dies schafft kommt er ein Level weiter. Je höher das Level desto schwieriger ist es denn Ball in denn Eimer zu bekommen. Ziel ist es alle Levels (9 Levels) zu erreichen.
+**Goal of the user/player:** Der Spieler versucht den Ball in den Eimer (Bucket) zu schiessen. Wenn er dies schafft, kommt er ein Level weiter. Je höher das Level, desto schwieriger ist es, den Ball in den Eimer zu bekommen. Ziel ist es, alle Levels (9 Levels) zu erreichen.
+
+*Initial concept storyboard. The final design differs slightly (buttons A / B / C, white / red / blue LEDs, 9 levels).*
 
 <img width="1600" height="1062" alt="Storyboard" src="https://github.com/user-attachments/assets/57ff1f94-e2cc-4a59-ab61-5a5ddc29cd24" />
 
@@ -48,21 +50,21 @@ Bucket Challenge ist ein Spiel welches älteren Menschen fördert sich Kognitiv 
 
 
 1. **Start:** Auf dem Display steht "wähle einen Modus" und die LEDs leuchten weiss.
-2. **Mode selection:** Man kann mit den ModulinoButtons auswählen ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset Button, den man jeweils zweimal drücken muss um den Reset zu bestätigen.
-3. **Play:** Falls Spieler Einzelmodus gewählt hat:
-4. LEDs leuchten Rot
-5. Spieler versucht Ball in den Eimer zu treffen, falls getroffen erscheint die neue Punktzahl auf dem Display und es gibt einen kurzen Buzzerton. es gibt jeweils 3 verschiedene Level Stufen.
-6. Level 1-3 bewegt sich der Eimer nicht
-7. Level 4-6 bewegt sich der Eimer linear von links nach rechts
-8. Level 7-9 bewegt er sich "random", er kann mal nach links dann plötzlich stoppen und danach sich weiter nach rechts bewegen
-9. Falls Spieler Zwei Spielermodus gewählt hat:
-10. gleiches Konzept mit den Levels und der Punktzahl auf Display/Buzzer
-11. Zum von Spieler 1 zu Spieler 2 zu wechseln gibt es die DualButtons
-12. Spieler 1 ist rot (wird mit LEDs angezeigt und steht auf Display), und Spieler 2 ist Blau
-13. nach jedem Wurf muss der DualButton gedrückt werden, da es nicht automatisch den Spieler wechselt
-14. **Feedback:** Feedback gibt es durch Buzzertöne, LEDs und dem Display
-15. **End:** Wenn alle Levels erreicht wurden gibt es wieder einen kurzen Buzzerton und auf dem Display steht "Spiel ende"
-16. **Reset:** Neue Runde wird mit dem Reset Button (Button C) gestartet
+2. **Mode selection:** Man kann mit den ModulinoButtons auswählen, ob Einzelspieler (Button A) oder zu zweit (Button B). Button C ist der Reset-Button, den man jeweils zweimal drücken muss, um den Reset zu bestätigen.
+3. **Play:** Falls der Spieler den Einzelmodus gewählt hat:
+   - Die LEDs leuchten rot.
+   - Der Spieler versucht, den Ball in den Eimer zu treffen. Falls getroffen, erscheint die neue Punktzahl auf dem Display und es gibt einen kurzen Buzzerton. Es gibt jeweils 3 verschiedene Levelstufen:
+     - Level 1-3: Der Eimer bewegt sich nicht.
+     - Level 4-6: Der Eimer bewegt sich linear von links nach rechts.
+     - Level 7-9: Der Eimer bewegt sich "random": Er kann mal nach links fahren, dann plötzlich stoppen und danach sich weiter nach rechts bewegen.
+4. **Two-player mode:** Falls der Spieler den Zwei-Spielermodus gewählt hat:
+   - Es gilt das gleiche Konzept mit den Levels und der Punktzahl auf Display und Buzzer.
+   - Um von Spieler 1 zu Spieler 2 zu wechseln, gibt es den DualButton.
+   - Spieler 1 ist rot (wird mit den LEDs angezeigt und steht auf dem Display), Spieler 2 ist blau.
+   - Nach jedem Wurf muss der DualButton gedrückt werden, da der Spieler nicht automatisch wechselt.
+5. **Feedback:** Feedback gibt es durch Buzzertöne, LEDs und das Display.
+6. **End:** Wenn alle Levels erreicht wurden, gibt es wieder einen kurzen Buzzerton und auf dem Display steht "Spiel ende".
+7. **Reset:** Eine neue Runde wird mit dem Reset-Button (Button C) gestartet.
 
 ---
 
