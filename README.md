@@ -156,9 +156,12 @@ stateDiagram-v2
 | Servo lever, 200 mm (7 mm hub) | [`Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl`](3d-models/stl/Servohebel_200mm_Aufnahme_7mm_25Zaehne.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
 | Linkage 230 mm, snap-fit (V31) | `Verbindung_230mm_Snapfit_V31.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
 | Securing clip under the pin head | [`Sicherungsclip_unter_Zapfenkopf.stl`](3d-models/stl/Sicherungsclip_unter_Zapfenkopf.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
-| Rail 300 mm | `SCHIENE_30CM_EIN_STUECK_31_8MM.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
-| Slider 120 × 100 mm | `Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Rail 300 mm | [`SCHIENE_30CM_EIN_STUECK_31_8MM.stl`](3d-models/stl/SCHIENE_30CM_EIN_STUECK_31_8MM.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Slider 120 × 100 mm | [`Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl`](3d-models/stl/Schlitten_EINTEILIG_Platte_120x100mm_mit_Zapfen.stl) | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
 | Servo holder (smaller version) | `Servohalter_25x10mm_Waende10mm_Kabelausgang.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Bucket with 200 mm opening | `01_Eimer_Oeffnung_200mm.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Electronics compartment (universal) | `02_Elektronikfach_universal.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
+| Cable channel fit test, 30 mm | `08_Probe_Kabelkanal_30mm.stl` | 1 | PLA | 0.2 mm | 15 % | yes* | tbd |
 
 Earlier versions and fit tests are kept for reference: linkage with ring and hook ([`Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl`](3d-models/stl/Verbindung_230mm_Ring_Schlitten_Haken_Servo_90Grad.stl)), servo lever with 6 mm hub, and the fit tests (`Passprobe_*.stl`, `ZUERST_Passprobe_*.stl`).
 
