@@ -1,7 +1,7 @@
 Qty,Component,Model / Part number,Supplier,Link,Unit price (CHF),Notes
-1,Microcontroller,Arduino Nano ESP32,Arduino Store,https://store.arduino.cc/products/nano-esp32,,
+2,Microcontroller,Arduino Nano ESP32,Arduino Store,https://store.arduino.cc/products/nano-esp32,,Board 1: control unit; board 2: bucket unit (wireless link between the boards)
 1,Buttons,Arduino Modulino Buttons,Arduino Store,,,Game mode (A/B) and reset (C); Qwiic / I2C
-1,Distance sensor,Arduino Modulino Distance (VL53L4CD),Arduino Store,,,Detects the ball in the bucket; Qwiic / I2C
+2,Distance sensor,Arduino Modulino Distance (VL53L4CD),Arduino Store,,,Detects the ball in the bucket (hit below 15 cm); Qwiic / I2C; on board 2
 1,LED strip,Arduino Modulino Pixels,Arduino Store,,,Status LEDs white / red / blue; Qwiic / I2C
 1,Buzzer,Arduino Modulino Buzzer,Arduino Store,,,Sound feedback; Qwiic / I2C
 1,OLED display,SH1106,,,,Mode / score / level

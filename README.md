@@ -103,9 +103,9 @@ stateDiagram-v2
 
 | Qty | Component | Notes / Link |
 |-----|-----------|--------------|
-| 1 | Arduino Nano ESP32 | [Arduino Store](https://store.arduino.cc/products/nano-esp32) |
+| 2 | Arduino Nano ESP32 | [Arduino Store](https://store.arduino.cc/products/nano-esp32). Board 1 = control unit (buttons, display, LEDs, buzzer), board 2 = bucket unit (distance sensors, servo). The two boards communicate wirelessly (method tbd). |
 | 1 | Modulino Buttons | Game mode and reset (A, B, C), Qwiic / I²C |
-| 1 | Modulino Distance | Detects the ball in the bucket, Qwiic / I²C |
+| 2 | Modulino Distance | Detects the ball in the bucket (hit if distance < 15 cm), Qwiic / I²C, on board 2 |
 | 1 | Modulino Pixels | Status LEDs (white / red / blue), Qwiic / I²C |
 | 1 | Modulino Buzzer | Sound feedback, Qwiic / I²C |
 | 1 | OLED display (SH1106) | Shows mode, score and level |
